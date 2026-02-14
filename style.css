@@ -1,0 +1,511 @@
+:root {
+    /* RCS Display Brand Colors */
+    --primary-color: #e31e24;
+    /* RCS Red */
+    --primary-hover: #c2191f;
+    --secondary-color: #2db742;
+    /* RCS Green */
+    --text-primary: #333333;
+    --text-secondary: #666666;
+    --bg-color: #f4f6f8;
+    --card-bg: #ffffff;
+    --border-color: #eaeaea;
+
+    /* AQI Standard Colors */
+    --aqi-good: #009966;
+    --aqi-moderate: #ffde33;
+    --aqi-unhealthy-sensitive: #ff9933;
+    --aqi-unhealthy: #cc0033;
+    --aqi-very-unhealthy: #660099;
+    --aqi-hazardous: #7e0023;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Kumbh Sans', sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-primary);
+    line-height: 1.6;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+.container {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* Header Styles - Glassmorphism */
+.site-header {
+    background-color: rgba(255, 255, 255, 0.9);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+    padding: 15px 0;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    transition: all 0.3s ease;
+}
+
+.header-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.logo img {
+    height: 48px;
+    width: auto;
+    display: block;
+    transition: transform 0.3s ease;
+}
+
+.logo:hover img {
+    transform: scale(1.02);
+}
+
+/* Search Bar - Rounded Pill */
+.search-container {
+    flex-grow: 1;
+    max-width: 450px;
+    margin-left: auto;
+    position: relative;
+    /* For dropdown positioning */
+}
+
+#search-form {
+    display: flex;
+    position: relative;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+    border-radius: 50px;
+    overflow: hidden;
+    transition: box-shadow 0.3s ease;
+    background: white;
+    border: 1px solid var(--border-color);
+}
+
+#search-form:hover,
+#search-form:focus-within {
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    border-color: rgba(0, 0, 0, 0.1);
+}
+
+#city-input {
+    flex: 1;
+    padding: 12px 25px;
+    border: none;
+    font-size: 0.95rem;
+    font-family: inherit;
+    background: transparent;
+}
+
+#city-input:focus {
+    outline: none;
+}
+
+/* Location Button */
+#locate-btn {
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    font-size: 1.2rem;
+    padding: 0 10px;
+    color: var(--text-secondary);
+    transition: color 0.2s ease;
+    display: flex;
+    align-items: center;
+}
+
+#locate-btn:hover {
+    color: var(--primary-color);
+}
+
+button[type="submit"] {
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+    padding: 0 25px;
+    cursor: pointer;
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 0.85rem;
+    transition: background-color 0.3s ease;
+}
+
+button[type="submit"]:hover {
+    background-color: var(--primary-hover);
+}
+
+/* Suggestions Dropdown */
+.suggestions-list {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: white;
+    border-radius: 8px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+    margin-top: 10px;
+    padding: 0;
+    max-height: 300px;
+    overflow-y: auto;
+    z-index: 1001;
+    list-style: none;
+    border: 1px solid var(--border-color);
+}
+
+.suggestions-list.hidden {
+    display: none;
+}
+
+.suggestions-list li {
+    padding: 12px 20px;
+    cursor: pointer;
+    border-bottom: 1px solid #f0f0f0;
+    transition: background-color 0.2s;
+    font-size: 0.95rem;
+    color: var(--text-primary);
+}
+
+.suggestions-list li:last-child {
+    border-bottom: none;
+}
+
+.suggestions-list li:hover {
+    background-color: #f9f9f9;
+    color: var(--primary-color);
+}
+
+.suggestions-list li strong {
+    color: var(--primary-color);
+}
+
+
+/* Dashboard Styles */
+main {
+    flex: 1;
+    padding: 40px 0;
+}
+
+.dashboard-header {
+    margin-bottom: 40px;
+    text-align: center;
+    animation: fadeInDown 0.8s ease-out;
+}
+
+.dashboard-header h1 {
+    font-size: 2.8rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 5px;
+    letter-spacing: -1px;
+}
+
+.dashboard-header p {
+    color: var(--text-secondary);
+    font-size: 1rem;
+}
+
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 30px;
+}
+
+@media (min-width: 900px) {
+    .dashboard-grid {
+        grid-template-columns: 1fr 2fr;
+        align-items: start;
+    }
+}
+
+.left-column,
+.right-column {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+}
+
+/* Cards - Depth & Polish */
+.card {
+    background: var(--card-bg);
+    border-radius: 16px;
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05), 0 4px 6px -2px rgba(0, 0, 0, 0.025);
+    padding: 30px;
+    border: 1px solid rgba(0, 0, 0, 0.02);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    animation: fadeInUp 0.8s ease-out;
+    animation-fill-mode: both;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+}
+
+/* Stagger animations */
+.left-column .card:nth-child(1) {
+    animation-delay: 0.1s;
+}
+
+.left-column .card:nth-child(2) {
+    animation-delay: 0.2s;
+}
+
+.right-column .card:nth-child(1) {
+    animation-delay: 0.3s;
+}
+
+/* Metrics container */
+.right-column .card:nth-child(2) {
+    animation-delay: 0.4s;
+}
+
+/* Forecast */
+
+/* AQI Main Card */
+.aqi-card-main {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 40px 30px;
+}
+
+.aqi-circle {
+    width: 220px;
+    height: 220px;
+    border-radius: 50%;
+    background: white;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 25px;
+    position: relative;
+    border: 10px solid currentColor;
+    color: var(--text-secondary);
+    box-shadow: 0 0 30px rgba(0, 0, 0, 0.05);
+    /* Subtle inner/outer glow base */
+    transition: color 1s ease, box-shadow 1s ease;
+}
+
+/* Glow effect class added by JS */
+.aqi-circle.glowing {
+    box-shadow: 0 0 30px currentColor;
+    /* Uses the border color for glow */
+}
+
+#aqi-value {
+    font-size: 5.5rem;
+    font-weight: 700;
+    line-height: 1;
+    color: inherit;
+}
+
+.aqi-label {
+    font-size: 1.1rem;
+    text-transform: uppercase;
+    font-weight: 600;
+    opacity: 0.6;
+    letter-spacing: 1px;
+}
+
+.aqi-info h2 {
+    font-size: 2.2rem;
+    font-weight: 700;
+    margin-bottom: 8px;
+    color: var(--text-primary);
+}
+
+.aqi-desc {
+    color: var(--text-secondary);
+    font-size: 1.05rem;
+}
+
+/* Health Advice Card */
+.health-card {
+    border-left: 5px solid var(--primary-color);
+}
+
+.health-card h3 {
+    color: var(--text-primary);
+    text-transform: uppercase;
+    font-size: 0.9rem;
+    margin-bottom: 15px;
+    letter-spacing: 0.5px;
+    font-weight: 700;
+}
+
+.health-card p {
+    font-size: 1.1rem;
+    line-height: 1.7;
+    color: var(--text-secondary);
+}
+
+/* Metrics Grid */
+.metrics-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+    padding: 0;
+    background: transparent;
+    box-shadow: none;
+    border: none;
+}
+
+.metric-card {
+    display: flex;
+    align-items: center;
+    padding: 25px;
+    background: white;
+    border-radius: 12px;
+}
+
+.metric-icon {
+    width: 55px;
+    height: 55px;
+    border-radius: 16px;
+    /* Squircle */
+    background-color: var(--bg-color);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 1.4rem;
+    margin-right: 18px;
+    font-weight: 700;
+    flex-shrink: 0;
+    transition: transform 0.3s ease;
+}
+
+.metric-card:hover .metric-icon {
+    transform: scale(1.1) rotate(5deg);
+}
+
+.metric-data h3 {
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    color: var(--text-secondary);
+    margin-bottom: 4px;
+    letter-spacing: 0.5px;
+}
+
+.metric-data p {
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+/* Forecast Section */
+.forecast-section h3 {
+    font-size: 1.3rem;
+    font-weight: 700;
+    margin-bottom: 25px;
+    color: var(--text-primary);
+}
+
+.forecast-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+    gap: 20px;
+}
+
+.forecast-card {
+    background: white;
+    padding: 20px 15px;
+    border-radius: 12px;
+    text-align: center;
+    border: 1px solid var(--border-color);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.forecast-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.08);
+}
+
+.forecast-date {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    margin-bottom: 8px;
+    font-weight: 600;
+}
+
+.forecast-val {
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.forecast-label {
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border-radius: 20px;
+    color: white;
+    /* Default text color */
+    display: inline-block;
+    font-weight: 700;
+}
+
+/* Footer */
+.site-footer {
+    background-color: white;
+    border-top: 1px solid var(--border-color);
+    padding: 40px 0;
+    margin-top: auto;
+    text-align: center;
+}
+
+.footer-content {
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+}
+
+.footer-content a {
+    color: var(--primary-color);
+    text-decoration: none;
+    font-weight: 600;
+    transition: color 0.2s;
+}
+
+.footer-content a:hover {
+    color: var(--primary-hover);
+    text-decoration: underline;
+}
+
+/* Animations */
+@keyframes fadeInDown {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}

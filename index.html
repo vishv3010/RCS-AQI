@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RCS Display | Air Quality Monitor</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Kumbh+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="icon" href="https://rcsdisplay.com/wp-content/uploads/2022/12/cropped-01-RCS-LOGO-32x32.png"
+        sizes="32x32" />
+</head>
+
+<body>
+    <header class="site-header">
+        <div class="container header-container">
+            <div class="logo">
+                <a href="https://rcsdisplay.com/" target="_blank">
+                    <img src="https://rcsdisplay.com/wp-content/uploads/2022/12/01-RCS-LOGO.png" alt="RCS Display Logo">
+                </a>
+            </div>
+
+            <div class="search-container">
+                <form id="search-form">
+                    <input type="text" id="city-input" placeholder="Enter city name..." autocomplete="off" required>
+                    <button type="button" id="locate-btn" title="Use My Location">📍</button>
+                    <button type="submit">Search</button>
+                </form>
+                <ul id="search-suggestions" class="suggestions-list hidden"></ul>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <div class="container">
+            <div class="dashboard-header">
+                <h1 id="location">Loading Location...</h1>
+                <p id="timestamp">Updating data...</p>
+            </div>
+
+            <div class="dashboard-grid">
+                <div class="left-column">
+                    <!-- Main AQI Card -->
+                    <div class="card aqi-card-main" id="aqi-card">
+                        <div class="aqi-circle">
+                            <span id="aqi-value">--</span>
+                            <span class="aqi-label">AQI</span>
+                        </div>
+                        <div class="aqi-info">
+                            <h2 id="aqi-status">Loading...</h2>
+                            <p class="aqi-desc">Real-time Air Quality Index</p>
+                        </div>
+                    </div>
+
+                    <!-- Health Advice -->
+                    <div class="card health-card">
+                        <h3>Health Advice</h3>
+                        <p id="health-advice">Loading advice...</p>
+                    </div>
+                </div>
+
+                <div class="right-column">
+                    <!-- Metrics Grid -->
+                    <div class="metrics-container">
+                        <div class="card metric-card">
+                            <div class="metric-icon" style="background-color: rgba(227, 30, 36, 0.1); color: #e31e24;">
+                                PM2.5</div>
+                            <div class="metric-data">
+                                <h3>PM 2.5</h3>
+                                <p id="pm25">--</p>
+                            </div>
+                        </div>
+                        <div class="card metric-card">
+                            <div class="metric-icon" style="background-color: rgba(45, 183, 66, 0.1); color: #2db742;">
+                                PM10</div>
+                            <div class="metric-data">
+                                <h3>PM 10</h3>
+                                <p id="pm10">--</p>
+                            </div>
+                        </div>
+                        <div class="card metric-card">
+                            <div class="metric-icon">🌡️</div>
+                            <div class="metric-data">
+                                <h3>Temperature</h3>
+                                <p id="temp">--</p>
+                            </div>
+                        </div>
+                        <div class="card metric-card">
+                            <div class="metric-icon">💧</div>
+                            <div class="metric-data">
+                                <h3>Humidity</h3>
+                                <p id="humidity">--</p>
+                            </div>
+                        </div>
+                        <div class="card metric-card">
+                            <div class="metric-icon">💨</div>
+                            <div class="metric-data">
+                                <h3>Wind</h3>
+                                <p id="wind">--</p>
+                            </div>
+                        </div>
+                        <div class="card metric-card">
+                            <div class="metric-icon">NO₂</div>
+                            <div class="metric-data">
+                                <h3>NO2</h3>
+                                <p id="no2">--</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Forecast -->
+                    <div class="forecast-section">
+                        <h3>Forecast (PM2.5)</h3>
+                        <div class="forecast-grid" id="forecast-grid">
+                            <!-- Populated by JS -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-content">
+                <p>&copy; 2026 RCS Display. All rights reserved.</p>
+                <p><small>Data provided by <a href="https://waqi.info/" target="_blank">World Air Quality Index
+                            Project</a></small></p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
